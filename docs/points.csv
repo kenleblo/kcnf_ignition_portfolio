@@ -1,0 +1,306 @@
+OPC_Item_Path,Path,DataType,Writable,Units,Description,Device_Class,Member,Initial_Value
+nsu=urn:kcnf:sim;s=Sim/Heartbeat,Sim/Heartbeat,Int32,R,,Increments every scan,,Heartbeat,0
+nsu=urn:kcnf:sim;s=Sim/Sim_Time,Sim/Sim_Time,Double,R,s,Simulated seconds since start,,Sim_Time,0.0
+nsu=urn:kcnf:sim;s=Sim/TimeScale,Sim/TimeScale,Float,RW,x,"Sim speed multiplier, 0.1-20",,TimeScale,1.0
+nsu=urn:kcnf:sim;s=Sim/Fault_Target,Sim/Fault_Target,String,RW,,"Device path to fault, e.g. Line1/Former03/Motor",,Fault_Target,
+nsu=urn:kcnf:sim;s=Sim/Fault_Code,Sim/Fault_Code,Int32,RW,,Motor fault code to inject (1-5),,Fault_Code,1
+nsu=urn:kcnf:sim;s=Sim/Fault_Trigger,Sim/Fault_Trigger,Boolean,RW,,Inject fault (momentary),,Fault_Trigger,False
+nsu=urn:kcnf:sim;s=Sim/Fault_Status,Sim/Fault_Status,String,R,,Result of last injection,,Fault_Status,
+nsu=urn:kcnf:sim;s=Sim/Fault_Targets,Sim/Fault_Targets,String,R,,Comma list of valid fault targets,,Fault_Targets,"Line1/Grinder/Motor,Line1/Former01/Motor,Line1/Former02/Motor,Line1/Former03/Motor,Line1/Former04/Motor,Line1/Breader/Motor,Line1/Fryer/Conveyor,Line1/Oven/Belt,Line1/Oven/Exhaust_Fan,Line1/Spiral/Belt,Line1/Spiral/Fan01,Line1/Spiral/Fan02,Line1/Packaging/Bagger,Utilities/LiftStation/Pump01,Utilities/LiftStation/Pump02,Line1/Fryer/Burner,Line1/Oven/Zone1,Line1/Oven/Zone2"
+nsu=urn:kcnf:sim;s=Sim/Random_Faults,Sim/Random_Faults,Boolean,RW,,Enable random motor faults,,Random_Faults,False
+nsu=urn:kcnf:sim;s=Sim/Random_MTBF,Sim/Random_MTBF,Float,RW,min,Mean time between random faults,,Random_MTBF,30.0
+nsu=urn:kcnf:sim;s=Line1/Cmd_Start,Line1/Cmd_Start,Boolean,RW,,Line start (momentary),,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Cmd_Stop,Line1/Cmd_Stop,Boolean,RW,,Line stop (momentary),,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Run_Request,Line1/Run_Request,Boolean,R,,Line start latched,,Run_Request,True
+nsu=urn:kcnf:sim;s=Line1/State,Line1/State,Int32,R,,"0 Stopped, 1 Running, 2 Degraded, 3 Down",,State,0
+nsu=urn:kcnf:sim;s=Line1/Nuggets_Per_Min,Line1/Nuggets_Per_Min,Float,R,1/min,Total former output,,Nuggets_Per_Min,0.0
+nsu=urn:kcnf:sim;s=Line1/Lbs_Per_Hour,Line1/Lbs_Per_Hour,Float,R,lb/h,Line throughput,,Lbs_Per_Hour,0.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Mode,Line1/Grinder/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Cmd_Start,Line1/Grinder/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Cmd_Stop,Line1/Grinder/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Cmd_Reset,Line1/Grinder/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Speed_SP,Line1/Grinder/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Auto_Request,Line1/Grinder/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Running,Line1/Grinder/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Faulted,Line1/Grinder/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Fault_Code,Line1/Grinder/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Speed_Fbk,Line1/Grinder/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Current,Line1/Grinder/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Run_Hours,Line1/Grinder/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/Start_Count,Line1/Grinder/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Motor/FLA,Line1/Grinder/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,40.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Feed_Rate,Line1/Grinder/Feed_Rate,Float,R,lb/min,Ground meat to formers,,Feed_Rate,0.0
+nsu=urn:kcnf:sim;s=Line1/Grinder/Outlet_Temp,Line1/Grinder/Outlet_Temp,Float,R,degF,Ground meat temperature,,Outlet_Temp,35.5
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Mode,Line1/Former01/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Cmd_Start,Line1/Former01/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Cmd_Stop,Line1/Former01/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Cmd_Reset,Line1/Former01/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Speed_SP,Line1/Former01/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Auto_Request,Line1/Former01/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Running,Line1/Former01/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Faulted,Line1/Former01/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Fault_Code,Line1/Former01/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Speed_Fbk,Line1/Former01/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Current,Line1/Former01/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Run_Hours,Line1/Former01/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/Start_Count,Line1/Former01/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Former01/Motor/FLA,Line1/Former01/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,14.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Strokes_SP,Line1/Former01/Strokes_SP,Float,RW,spm,"Stroke rate setpoint, 0-45",KCNF_Former,Strokes_SP,30.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Strokes_PV,Line1/Former01/Strokes_PV,Float,R,spm,Actual stroke rate,KCNF_Former,Strokes_PV,0.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Cavities,Line1/Former01/Cavities,Int32,R,,Nuggets per stroke (mold plate),KCNF_Former,Cavities,12
+nsu=urn:kcnf:sim;s=Line1/Former01/Hopper_Level,Line1/Former01/Hopper_Level,Float,R,%,Meat hopper level,KCNF_Former,Hopper_Level,70.0
+nsu=urn:kcnf:sim;s=Line1/Former01/Portion_Weight,Line1/Former01/Portion_Weight,Float,R,oz,Average nugget weight,KCNF_Former,Portion_Weight,0.6
+nsu=urn:kcnf:sim;s=Line1/Former01/Count_Total,Line1/Former01/Count_Total,Int32,R,,Nuggets formed (rolls over at 2^31),KCNF_Former,Count_Total,0
+nsu=urn:kcnf:sim;s=Line1/Former01/State,Line1/Former01/State,Int32,R,,"0 Stopped, 1 Running, 2 Starved, 3 Faulted",KCNF_Former,State,0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Mode,Line1/Former02/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Cmd_Start,Line1/Former02/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Cmd_Stop,Line1/Former02/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Cmd_Reset,Line1/Former02/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Speed_SP,Line1/Former02/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Auto_Request,Line1/Former02/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Running,Line1/Former02/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Faulted,Line1/Former02/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Fault_Code,Line1/Former02/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Speed_Fbk,Line1/Former02/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Current,Line1/Former02/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Run_Hours,Line1/Former02/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/Start_Count,Line1/Former02/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Former02/Motor/FLA,Line1/Former02/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,14.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Strokes_SP,Line1/Former02/Strokes_SP,Float,RW,spm,"Stroke rate setpoint, 0-45",KCNF_Former,Strokes_SP,30.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Strokes_PV,Line1/Former02/Strokes_PV,Float,R,spm,Actual stroke rate,KCNF_Former,Strokes_PV,0.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Cavities,Line1/Former02/Cavities,Int32,R,,Nuggets per stroke (mold plate),KCNF_Former,Cavities,12
+nsu=urn:kcnf:sim;s=Line1/Former02/Hopper_Level,Line1/Former02/Hopper_Level,Float,R,%,Meat hopper level,KCNF_Former,Hopper_Level,70.0
+nsu=urn:kcnf:sim;s=Line1/Former02/Portion_Weight,Line1/Former02/Portion_Weight,Float,R,oz,Average nugget weight,KCNF_Former,Portion_Weight,0.6
+nsu=urn:kcnf:sim;s=Line1/Former02/Count_Total,Line1/Former02/Count_Total,Int32,R,,Nuggets formed (rolls over at 2^31),KCNF_Former,Count_Total,0
+nsu=urn:kcnf:sim;s=Line1/Former02/State,Line1/Former02/State,Int32,R,,"0 Stopped, 1 Running, 2 Starved, 3 Faulted",KCNF_Former,State,0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Mode,Line1/Former03/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Cmd_Start,Line1/Former03/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Cmd_Stop,Line1/Former03/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Cmd_Reset,Line1/Former03/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Speed_SP,Line1/Former03/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Auto_Request,Line1/Former03/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Running,Line1/Former03/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Faulted,Line1/Former03/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Fault_Code,Line1/Former03/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Speed_Fbk,Line1/Former03/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Current,Line1/Former03/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Run_Hours,Line1/Former03/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/Start_Count,Line1/Former03/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Former03/Motor/FLA,Line1/Former03/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,14.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Strokes_SP,Line1/Former03/Strokes_SP,Float,RW,spm,"Stroke rate setpoint, 0-45",KCNF_Former,Strokes_SP,30.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Strokes_PV,Line1/Former03/Strokes_PV,Float,R,spm,Actual stroke rate,KCNF_Former,Strokes_PV,0.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Cavities,Line1/Former03/Cavities,Int32,R,,Nuggets per stroke (mold plate),KCNF_Former,Cavities,12
+nsu=urn:kcnf:sim;s=Line1/Former03/Hopper_Level,Line1/Former03/Hopper_Level,Float,R,%,Meat hopper level,KCNF_Former,Hopper_Level,70.0
+nsu=urn:kcnf:sim;s=Line1/Former03/Portion_Weight,Line1/Former03/Portion_Weight,Float,R,oz,Average nugget weight,KCNF_Former,Portion_Weight,0.6
+nsu=urn:kcnf:sim;s=Line1/Former03/Count_Total,Line1/Former03/Count_Total,Int32,R,,Nuggets formed (rolls over at 2^31),KCNF_Former,Count_Total,0
+nsu=urn:kcnf:sim;s=Line1/Former03/State,Line1/Former03/State,Int32,R,,"0 Stopped, 1 Running, 2 Starved, 3 Faulted",KCNF_Former,State,0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Mode,Line1/Former04/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Cmd_Start,Line1/Former04/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Cmd_Stop,Line1/Former04/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Cmd_Reset,Line1/Former04/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Speed_SP,Line1/Former04/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Auto_Request,Line1/Former04/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Running,Line1/Former04/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Faulted,Line1/Former04/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Fault_Code,Line1/Former04/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Speed_Fbk,Line1/Former04/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Current,Line1/Former04/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Run_Hours,Line1/Former04/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/Start_Count,Line1/Former04/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Former04/Motor/FLA,Line1/Former04/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,14.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Strokes_SP,Line1/Former04/Strokes_SP,Float,RW,spm,"Stroke rate setpoint, 0-45",KCNF_Former,Strokes_SP,30.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Strokes_PV,Line1/Former04/Strokes_PV,Float,R,spm,Actual stroke rate,KCNF_Former,Strokes_PV,0.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Cavities,Line1/Former04/Cavities,Int32,R,,Nuggets per stroke (mold plate),KCNF_Former,Cavities,12
+nsu=urn:kcnf:sim;s=Line1/Former04/Hopper_Level,Line1/Former04/Hopper_Level,Float,R,%,Meat hopper level,KCNF_Former,Hopper_Level,70.0
+nsu=urn:kcnf:sim;s=Line1/Former04/Portion_Weight,Line1/Former04/Portion_Weight,Float,R,oz,Average nugget weight,KCNF_Former,Portion_Weight,0.6
+nsu=urn:kcnf:sim;s=Line1/Former04/Count_Total,Line1/Former04/Count_Total,Int32,R,,Nuggets formed (rolls over at 2^31),KCNF_Former,Count_Total,0
+nsu=urn:kcnf:sim;s=Line1/Former04/State,Line1/Former04/State,Int32,R,,"0 Stopped, 1 Running, 2 Starved, 3 Faulted",KCNF_Former,State,0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Mode,Line1/Breader/Motor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Cmd_Start,Line1/Breader/Motor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Cmd_Stop,Line1/Breader/Motor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Cmd_Reset,Line1/Breader/Motor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Speed_SP,Line1/Breader/Motor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Auto_Request,Line1/Breader/Motor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Running,Line1/Breader/Motor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Faulted,Line1/Breader/Motor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Fault_Code,Line1/Breader/Motor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Speed_Fbk,Line1/Breader/Motor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Current,Line1/Breader/Motor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Run_Hours,Line1/Breader/Motor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/Start_Count,Line1/Breader/Motor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Breader/Motor/FLA,Line1/Breader/Motor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,8.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Breading_Level,Line1/Breader/Breading_Level,Float,R,%,Breading hopper level,,Breading_Level,85.0
+nsu=urn:kcnf:sim;s=Line1/Breader/Cmd_Refill,Line1/Breader/Cmd_Refill,Boolean,RW,,Refill breading (momentary),,Cmd_Refill,False
+nsu=urn:kcnf:sim;s=Line1/Breader/Auto_Refill,Line1/Breader/Auto_Refill,Boolean,RW,,Sim helper: crew refills at 10% (turn off to demo the low-level alarm),,Auto_Refill,True
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Mode,Line1/Fryer/Conveyor/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Cmd_Start,Line1/Fryer/Conveyor/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Cmd_Stop,Line1/Fryer/Conveyor/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Cmd_Reset,Line1/Fryer/Conveyor/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Speed_SP,Line1/Fryer/Conveyor/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,45.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Auto_Request,Line1/Fryer/Conveyor/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Running,Line1/Fryer/Conveyor/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Faulted,Line1/Fryer/Conveyor/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Fault_Code,Line1/Fryer/Conveyor/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Speed_Fbk,Line1/Fryer/Conveyor/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Current,Line1/Fryer/Conveyor/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Run_Hours,Line1/Fryer/Conveyor/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/Start_Count,Line1/Fryer/Conveyor/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Conveyor/FLA,Line1/Fryer/Conveyor/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,6.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Temp_PV,Line1/Fryer/Burner/Temp_PV,Float,R,degF,Measured temperature,KCNF_TempLoop,Temp_PV,375.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Temp_SP,Line1/Fryer/Burner/Temp_SP,Float,RW,degF,Temperature setpoint,KCNF_TempLoop,Temp_SP,375.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Output,Line1/Fryer/Burner/Output,Float,R,%,Burner firing rate,KCNF_TempLoop,Output,86.2
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Enable,Line1/Fryer/Burner/Enable,Boolean,RW,,Burner enable (operator),KCNF_TempLoop,Enable,True
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Flame_On,Line1/Fryer/Burner/Flame_On,Boolean,R,,Flame proven,KCNF_TempLoop,Flame_On,True
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Fault,Line1/Fryer/Burner/Fault,Boolean,R,,Flame failure lockout,KCNF_TempLoop,Fault,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Burner/Cmd_Reset,Line1/Fryer/Burner/Cmd_Reset,Boolean,RW,,Flame fault reset (momentary),KCNF_TempLoop,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Fryer/Oil_Level,Line1/Fryer/Oil_Level,Float,R,%,Fryer oil level,,Oil_Level,92.0
+nsu=urn:kcnf:sim;s=Line1/Fryer/Oil_Makeup,Line1/Fryer/Oil_Makeup,Boolean,R,,Oil makeup valve open,,Oil_Makeup,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Mode,Line1/Oven/Belt/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Cmd_Start,Line1/Oven/Belt/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Cmd_Stop,Line1/Oven/Belt/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Cmd_Reset,Line1/Oven/Belt/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Speed_SP,Line1/Oven/Belt/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,45.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Auto_Request,Line1/Oven/Belt/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Running,Line1/Oven/Belt/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Faulted,Line1/Oven/Belt/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Fault_Code,Line1/Oven/Belt/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Speed_Fbk,Line1/Oven/Belt/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Current,Line1/Oven/Belt/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Run_Hours,Line1/Oven/Belt/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/Start_Count,Line1/Oven/Belt/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Oven/Belt/FLA,Line1/Oven/Belt/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,6.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Mode,Line1/Oven/Exhaust_Fan/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Cmd_Start,Line1/Oven/Exhaust_Fan/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Cmd_Stop,Line1/Oven/Exhaust_Fan/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Cmd_Reset,Line1/Oven/Exhaust_Fan/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Speed_SP,Line1/Oven/Exhaust_Fan/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Auto_Request,Line1/Oven/Exhaust_Fan/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Running,Line1/Oven/Exhaust_Fan/Running,Boolean,R,,Drive running,KCNF_Motor,Running,True
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Faulted,Line1/Oven/Exhaust_Fan/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Fault_Code,Line1/Oven/Exhaust_Fan/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Speed_Fbk,Line1/Oven/Exhaust_Fan/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Current,Line1/Oven/Exhaust_Fan/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Run_Hours,Line1/Oven/Exhaust_Fan/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/Start_Count,Line1/Oven/Exhaust_Fan/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Oven/Exhaust_Fan/FLA,Line1/Oven/Exhaust_Fan/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,18.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Temp_PV,Line1/Oven/Zone1/Temp_PV,Float,R,degF,Measured temperature,KCNF_TempLoop,Temp_PV,400.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Temp_SP,Line1/Oven/Zone1/Temp_SP,Float,RW,degF,Temperature setpoint,KCNF_TempLoop,Temp_SP,400.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Output,Line1/Oven/Zone1/Output,Float,R,%,Burner firing rate,KCNF_TempLoop,Output,77.8
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Enable,Line1/Oven/Zone1/Enable,Boolean,RW,,Burner enable (operator),KCNF_TempLoop,Enable,True
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Flame_On,Line1/Oven/Zone1/Flame_On,Boolean,R,,Flame proven,KCNF_TempLoop,Flame_On,True
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Fault,Line1/Oven/Zone1/Fault,Boolean,R,,Flame failure lockout,KCNF_TempLoop,Fault,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone1/Cmd_Reset,Line1/Oven/Zone1/Cmd_Reset,Boolean,RW,,Flame fault reset (momentary),KCNF_TempLoop,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Temp_PV,Line1/Oven/Zone2/Temp_PV,Float,R,degF,Measured temperature,KCNF_TempLoop,Temp_PV,425.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Temp_SP,Line1/Oven/Zone2/Temp_SP,Float,RW,degF,Temperature setpoint,KCNF_TempLoop,Temp_SP,425.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Output,Line1/Oven/Zone2/Output,Float,R,%,Burner firing rate,KCNF_TempLoop,Output,82.2
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Enable,Line1/Oven/Zone2/Enable,Boolean,RW,,Burner enable (operator),KCNF_TempLoop,Enable,True
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Flame_On,Line1/Oven/Zone2/Flame_On,Boolean,R,,Flame proven,KCNF_TempLoop,Flame_On,True
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Fault,Line1/Oven/Zone2/Fault,Boolean,R,,Flame failure lockout,KCNF_TempLoop,Fault,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Zone2/Cmd_Reset,Line1/Oven/Zone2/Cmd_Reset,Boolean,RW,,Flame fault reset (momentary),KCNF_TempLoop,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Oven/Product_Core_Temp,Line1/Oven/Product_Core_Temp,Float,R,degF,Product core temp at oven exit (food safety >= 165),,Product_Core_Temp,178.0
+nsu=urn:kcnf:sim;s=Line1/Oven/Product_Present,Line1/Oven/Product_Present,Boolean,R,,Product on oven belt,,Product_Present,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Mode,Line1/Spiral/Belt/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Cmd_Start,Line1/Spiral/Belt/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Cmd_Stop,Line1/Spiral/Belt/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Cmd_Reset,Line1/Spiral/Belt/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Speed_SP,Line1/Spiral/Belt/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,45.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Auto_Request,Line1/Spiral/Belt/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Running,Line1/Spiral/Belt/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Faulted,Line1/Spiral/Belt/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Fault_Code,Line1/Spiral/Belt/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Speed_Fbk,Line1/Spiral/Belt/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Current,Line1/Spiral/Belt/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Run_Hours,Line1/Spiral/Belt/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/Start_Count,Line1/Spiral/Belt/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Belt/FLA,Line1/Spiral/Belt/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,10.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Mode,Line1/Spiral/Fan01/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Cmd_Start,Line1/Spiral/Fan01/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Cmd_Stop,Line1/Spiral/Fan01/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Cmd_Reset,Line1/Spiral/Fan01/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Speed_SP,Line1/Spiral/Fan01/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Auto_Request,Line1/Spiral/Fan01/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Running,Line1/Spiral/Fan01/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Faulted,Line1/Spiral/Fan01/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Fault_Code,Line1/Spiral/Fan01/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Speed_Fbk,Line1/Spiral/Fan01/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Current,Line1/Spiral/Fan01/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Run_Hours,Line1/Spiral/Fan01/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/Start_Count,Line1/Spiral/Fan01/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan01/FLA,Line1/Spiral/Fan01/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,20.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Mode,Line1/Spiral/Fan02/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Cmd_Start,Line1/Spiral/Fan02/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Cmd_Stop,Line1/Spiral/Fan02/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Cmd_Reset,Line1/Spiral/Fan02/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Speed_SP,Line1/Spiral/Fan02/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Auto_Request,Line1/Spiral/Fan02/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Running,Line1/Spiral/Fan02/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Faulted,Line1/Spiral/Fan02/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Fault_Code,Line1/Spiral/Fan02/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Speed_Fbk,Line1/Spiral/Fan02/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Current,Line1/Spiral/Fan02/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Run_Hours,Line1/Spiral/Fan02/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/Start_Count,Line1/Spiral/Fan02/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Fan02/FLA,Line1/Spiral/Fan02/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,20.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Air_Temp_PV,Line1/Spiral/Air_Temp_PV,Float,R,degF,Freezer air temperature,,Air_Temp_PV,-20.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Air_Temp_SP,Line1/Spiral/Air_Temp_SP,Float,RW,degF,Freezer air setpoint,,Air_Temp_SP,-20.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Refrig_Valve,Line1/Spiral/Refrig_Valve,Float,R,%,Refrigerant valve position,,Refrig_Valve,50.0
+nsu=urn:kcnf:sim;s=Line1/Spiral/Product_Exit_Temp,Line1/Spiral/Product_Exit_Temp,Float,R,degF,Product temp at freezer exit (target <= 10),,Product_Exit_Temp,-5.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Mode,Line1/Packaging/Bagger/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Cmd_Start,Line1/Packaging/Bagger/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Cmd_Stop,Line1/Packaging/Bagger/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Cmd_Reset,Line1/Packaging/Bagger/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Speed_SP,Line1/Packaging/Bagger/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Auto_Request,Line1/Packaging/Bagger/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Running,Line1/Packaging/Bagger/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Faulted,Line1/Packaging/Bagger/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Fault_Code,Line1/Packaging/Bagger/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Speed_Fbk,Line1/Packaging/Bagger/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Current,Line1/Packaging/Bagger/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Run_Hours,Line1/Packaging/Bagger/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/Start_Count,Line1/Packaging/Bagger/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bagger/FLA,Line1/Packaging/Bagger/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,5.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/State,Line1/Packaging/State,Int32,R,,"0 Stopped, 1 Running, 2 Starved, 3 Faulted",,State,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Bags_Per_Min,Line1/Packaging/Bags_Per_Min,Float,R,bpm,"Bag rate, 1-min average",,Bags_Per_Min,0.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Ideal_Rate,Line1/Packaging/Ideal_Rate,Float,R,bpm,Ideal rate for OEE,,Ideal_Rate,30.0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Total_Count,Line1/Packaging/Total_Count,Int32,R,,Bags checked,,Total_Count,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Good_Count,Line1/Packaging/Good_Count,Int32,R,,Bags accepted,,Good_Count,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Reject_Count,Line1/Packaging/Reject_Count,Int32,R,,Bags rejected,,Reject_Count,0
+nsu=urn:kcnf:sim;s=Line1/Packaging/Checkweigher/Last_Weight,Line1/Packaging/Checkweigher/Last_Weight,Float,R,oz,Last bag weight,,Last_Weight,32.4
+nsu=urn:kcnf:sim;s=Line1/Packaging/Checkweigher/Target_Weight,Line1/Packaging/Checkweigher/Target_Weight,Float,RW,oz,Label weight; bags below are rejected,,Target_Weight,32.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Mode,Utilities/LiftStation/Pump01/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Cmd_Start,Utilities/LiftStation/Pump01/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Cmd_Stop,Utilities/LiftStation/Pump01/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Cmd_Reset,Utilities/LiftStation/Pump01/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Speed_SP,Utilities/LiftStation/Pump01/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Auto_Request,Utilities/LiftStation/Pump01/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Running,Utilities/LiftStation/Pump01/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Faulted,Utilities/LiftStation/Pump01/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Fault_Code,Utilities/LiftStation/Pump01/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Speed_Fbk,Utilities/LiftStation/Pump01/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Current,Utilities/LiftStation/Pump01/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Run_Hours,Utilities/LiftStation/Pump01/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/Start_Count,Utilities/LiftStation/Pump01/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump01/FLA,Utilities/LiftStation/Pump01/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,25.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Mode,Utilities/LiftStation/Pump02/Mode,Int32,RW,,0=Off 1=Hand 2=Auto,KCNF_Motor,Mode,2
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Cmd_Start,Utilities/LiftStation/Pump02/Cmd_Start,Boolean,RW,,Hand start (momentary),KCNF_Motor,Cmd_Start,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Cmd_Stop,Utilities/LiftStation/Pump02/Cmd_Stop,Boolean,RW,,Stop (momentary),KCNF_Motor,Cmd_Stop,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Cmd_Reset,Utilities/LiftStation/Pump02/Cmd_Reset,Boolean,RW,,Fault reset (momentary),KCNF_Motor,Cmd_Reset,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Speed_SP,Utilities/LiftStation/Pump02/Speed_SP,Float,RW,Hz,"Drive speed setpoint, 0-60",KCNF_Motor,Speed_SP,60.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Auto_Request,Utilities/LiftStation/Pump02/Auto_Request,Boolean,R,,Run request from line logic,KCNF_Motor,Auto_Request,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Running,Utilities/LiftStation/Pump02/Running,Boolean,R,,Drive running,KCNF_Motor,Running,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Faulted,Utilities/LiftStation/Pump02/Faulted,Boolean,R,,Drive/motor faulted,KCNF_Motor,Faulted,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Fault_Code,Utilities/LiftStation/Pump02/Fault_Code,Int32,R,,"0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",KCNF_Motor,Fault_Code,0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Speed_Fbk,Utilities/LiftStation/Pump02/Speed_Fbk,Float,R,Hz,Drive output frequency,KCNF_Motor,Speed_Fbk,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Current,Utilities/LiftStation/Pump02/Current,Float,R,A,Motor current,KCNF_Motor,Current,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Run_Hours,Utilities/LiftStation/Pump02/Run_Hours,Double,R,h,Accumulated run hours,KCNF_Motor,Run_Hours,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/Start_Count,Utilities/LiftStation/Pump02/Start_Count,Int32,R,,Number of starts,KCNF_Motor,Start_Count,0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Pump02/FLA,Utilities/LiftStation/Pump02/FLA,Float,R,A,Nameplate full-load amps,KCNF_Motor,FLA,25.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Level,Utilities/LiftStation/Level,Float,R,ft,Wet well level,,Level,4.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Inflow,Utilities/LiftStation/Inflow,Float,R,gpm,Estimated inflow,,Inflow,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Discharge_Flow,Utilities/LiftStation/Discharge_Flow,Float,R,gpm,Total pumped flow,,Discharge_Flow,0.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/High_Level_Float,Utilities/LiftStation/High_Level_Float,Boolean,R,,High level float (10.5 ft),,High_Level_Float,False
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Lead_Pump,Utilities/LiftStation/Lead_Pump,Int32,RW,,"Lead pump, 1 or 2",,Lead_Pump,1
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Auto_Alternate,Utilities/LiftStation/Auto_Alternate,Boolean,RW,,Swap lead pump each cycle,,Auto_Alternate,True
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Start_Level,Utilities/LiftStation/Start_Level,Float,RW,ft,Lead pump start level,,Start_Level,6.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Lag_Start_Level,Utilities/LiftStation/Lag_Start_Level,Float,RW,ft,Lag pump start level,,Lag_Start_Level,8.0
+nsu=urn:kcnf:sim;s=Utilities/LiftStation/Stop_Level,Utilities/LiftStation/Stop_Level,Float,RW,ft,All pumps stop level,,Stop_Level,2.0

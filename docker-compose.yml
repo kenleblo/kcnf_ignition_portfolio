@@ -1,0 +1,55 @@
+# Ken's Chicken Nugget Factory - full stack
+#   docker compose up -d
+#   Gateway:   http://localhost:8088
+#   Sim OPC:   opc.tcp://localhost:4840/kcnf/   (inside the stack: opc.tcp://sim:4840/kcnf/)
+#   Postgres:  localhost:5432  db=kcnf
+#
+# Copy .env.example to .env and fill in your Maker Edition license key/token first.
+
+services:
+  gateway:
+    image: inductiveautomation/ignition:8.3
+    container_name: kcnf-gateway
+    ports:
+      - "8088:8088"
+    environment:
+      ACCEPT_IGNITION_EULA: "Y"
+      GATEWAY_ADMIN_USERNAME: ${GATEWAY_ADMIN_USERNAME:-admin}
+      GATEWAY_ADMIN_PASSWORD: ${GATEWAY_ADMIN_PASSWORD:?set it in .env}
+      IGNITION_EDITION: maker
+      IGNITION_LICENSE_KEY: ${IGNITION_LICENSE_KEY:?set it in .env}
+      IGNITION_ACTIVATION_TOKEN: ${IGNITION_ACTIVATION_TOKEN:?set it in .env}
+      TZ: America/Chicago
+    volumes:
+      - gateway-data:/usr/local/bin/ignition/data
+    command: -n kcnf-gateway
+    depends_on:
+      - db
+      - sim
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: kcnf-db
+    environment:
+      POSTGRES_DB: kcnf
+      POSTGRES_USER: ${POSTGRES_USER:-ignition}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+      TZ: America/Chicago
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  sim:
+    build: .
+    container_name: kcnf-sim
+    ports:
+      - "4840:4840"
+    command: ["python", "-m", "sim", "--port", "4840", "-v"]
+    restart: unless-stopped
+
+volumes:
+  gateway-data:
+  db-data:
