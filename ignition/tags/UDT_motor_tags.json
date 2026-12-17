@@ -1,0 +1,370 @@
+{
+  "name": "KCNF_Motor",
+  "parameters": {
+    "Area": {
+      "dataType": "String",
+      "value": null
+    },
+    "Description": {
+      "dataType": "String",
+      "value": null
+    },
+    "DevicePath": {
+      "dataType": "String",
+      "value": null
+    },
+    "OPCServer": {
+      "dataType": "String",
+      "value": "KCNF_Sim"
+    }
+  },
+  "tagType": "UdtType",
+  "tags": [
+    {
+      "dataType": "Float4",
+      "documentation": "Drive speed setpoint, 0 - 60 ",
+      "engUnit": "Hz",
+      "name": "Speed_SP",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "documentation": "Drive output frequency",
+      "engUnit": "Hz",
+      "historicalDeadband": 0.5,
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Speed_Fbk",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "documentation": "Stop (Momentary)",
+      "name": "Cmd_Stop",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "alarms": [
+        {
+          "mode": "AboveValue",
+          "name": "High Current",
+          "priority": "Medium",
+          "setpointA": {
+            "bindType": "Expression",
+            "value": "{[.]FLA}*1.10"
+          },
+          "timeOnDelaySeconds": 10.0
+        }
+      ],
+      "dataType": "Boolean",
+      "documentation": "Drive/Motor faulted",
+      "engUnit": "",
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Faulted",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "alarms": [
+        {
+          "mode": "Inequality",
+          "name": "Not in Auto",
+          "setpointA": 2.0,
+          "timeOnDelaySeconds": 5.0
+        }
+      ],
+      "documentation": "0\u003dOff 1\u003dHand 2\u003dAuto",
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Mode",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "documentation": "Fault Reset (Momentary)",
+      "name": "Cmd_Reset",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "documentation": "Nameplate full-load amps",
+      "engUnit": "A",
+      "name": "FLA",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "documentation": "Drive Running",
+      "engUnit": "",
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Running",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "documentation": "Motor current",
+      "engUnit": "A",
+      "historicalDeadband": 0.5,
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Current",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "documentation": "Run request from Line logic",
+      "engUnit": "",
+      "name": "Auto_Request",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "Hz",
+      "expression": "if({[.]FLA} \u003e 0, 100.0 * {[.]Current} / {[.]FLA}, 0)",
+      "name": "Load_Pct",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Float8",
+      "documentation": "Accumulated run hours",
+      "engUnit": "h",
+      "name": "Run_Hours",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int4",
+      "engUnit": "Hz",
+      "executionMode": "EventDriven",
+      "expression": "if({[.]Faulted}, 2, if({[.]Running}, 1, if({[.]Mode} !\u003d 2, 3, 0)))",
+      "name": "Status",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "String",
+      "engUnit": "Hz",
+      "expression": "case({[.]Mode}, 0,\"Off\", 1,\"Hand\", 2,\"Auto\", \"?\")",
+      "name": "Mode_Text",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Int4",
+      "documentation": "0 None, 1 Overload, 2 Drive Fault, 3 E-Stop, 4 Jam, 5 Comm Loss",
+      "engUnit": "",
+      "historyEnabled": true,
+      "historyProvider": "KCNF_Historian",
+      "name": "Fault_Code",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "String",
+      "engUnit": "Hz",
+      "expression": "case({[.]Status}, 0,\"Stopped\", 1,\"Running\", 2,\"Faulted\", 3,\"Not in Auto\", \"Unknown\")",
+      "name": "Status_Text",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Int4",
+      "documentation": "Number of starts\n",
+      "engUnit": "",
+      "name": "Start_Count",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "documentation": "Hand Start (Momentary)",
+      "name": "Cmd_Start",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "String",
+      "engUnit": "Hz",
+      "expression": "case({[.]Fault_Code}, 0,\"None\", 1,\"Overload\", 2,\"Drive Fault\", 3,\"E-Stop\", 4,\"Jam\", 5,\"Comm Loss\", \"Code \" + toStr({[.]Fault_Code}))",
+      "name": "Fault_Text",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    }
+  ],
+  "typeId": null
+}
