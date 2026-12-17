@@ -1,0 +1,105 @@
+{
+  "name": "Motor",
+  "parameters": {
+    "Area": {
+      "dataType": "String",
+      "value": "Line1"
+    },
+    "Description": {
+      "dataType": "String",
+      "value": "Grinder Motor"
+    },
+    "DevicePath": {
+      "dataType": "String",
+      "value": "Line1/Grinder/Motor"
+    },
+    "OPCServer": {
+      "dataType": "String",
+      "value": "KCNF_Sim"
+    }
+  },
+  "tagType": "UdtInstance",
+  "tags": [
+    {
+      "name": "Running",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Speed_SP",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Fault_Text",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Faulted",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Cmd_Stop",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Cmd_Reset",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Mode",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "FLA",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Auto_Request",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Current",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/Current"
+      },
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Mode_Text",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Load_Pct",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Fault_Code",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Cmd_Start",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Speed_Fbk",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Status_Text",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Start_Count",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Run_Hours",
+      "tagType": "AtomicTag"
+    },
+    {
+      "name": "Status",
+      "tagType": "AtomicTag"
+    }
+  ],
+  "typeId": "KCNF_Motor"
+}
