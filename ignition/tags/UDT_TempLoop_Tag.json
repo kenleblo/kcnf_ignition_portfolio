@@ -1,0 +1,153 @@
+{
+  "name": "KCNF_TempLoop",
+  "parameters": {
+    "Area": {
+      "dataType": "String",
+      "value": null
+    },
+    "Description": {
+      "dataType": "String",
+      "value": null
+    },
+    "Dev_Band": {
+      "dataType": "Float",
+      "value": null
+    },
+    "DevicePath": {
+      "dataType": "String",
+      "value": null
+    },
+    "HiHi_Limit": {
+      "dataType": "Float",
+      "value": null
+    },
+    "OPCServer": {
+      "dataType": "String",
+      "value": "KCNF_Sim"
+    }
+  },
+  "tagType": "UdtType",
+  "tags": [
+    {
+      "dataType": "Boolean",
+      "name": "Enable",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "String",
+      "expression": "if({[.]Fault}, \"Flame Failure\", if(!{[.]Enable}, \"Disabled\", if(abs({[.]Deviation}) \u003e {Dev_Band}, \"Off Setpoint\", \"At Setpoint\")))",
+      "name": "Status_Text",
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Cmd_Reset",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Flame_On",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "%",
+      "name": "Output",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "ºF",
+      "name": "Temp_SP",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": false,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Boolean",
+      "name": "Fault",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "expression": "{[.]Temp_PV} - {[.]Temp_SP}",
+      "name": "Deviation",
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "ºF",
+      "name": "Temp_PV",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    }
+  ],
+  "typeId": null
+}

@@ -1,0 +1,263 @@
+{
+  "name": "KCNF_Former",
+  "parameters": {
+    "Area": {
+      "dataType": "String",
+      "value": "Line1"
+    },
+    "Description": {
+      "dataType": "String",
+      "value": ""
+    },
+    "DevicePath": {
+      "dataType": "String",
+      "value": null
+    },
+    "OPCServer": {
+      "dataType": "String",
+      "value": "KCNF_Sim"
+    }
+  },
+  "tagType": "UdtType",
+  "tags": [
+    {
+      "dataType": "Float4",
+      "engUnit": "SPM",
+      "name": "Strokes_SP",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int4",
+      "engUnit": "",
+      "name": "Count_Total",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int4",
+      "engUnit": "",
+      "name": "State",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Int4",
+      "engUnit": "",
+      "name": "Cavities",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "String",
+      "expression": "case({[.]State}, 0,\"Stopped\", 1, \"Running\", 2, \"Starved\", 3, \"Faulted\",\"Unknown\")",
+      "name": "State_Text",
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Float4",
+      "expression": "({[.]Strokes_PV} * {[.]Cavities})",
+      "name": "Rate",
+      "tagType": "AtomicTag",
+      "valueSource": "expr"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "SPM",
+      "name": "Strokes_PV",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "%",
+      "name": "Hopper_Level",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "dataType": "Float4",
+      "engUnit": "oz",
+      "name": "Portion_Weight",
+      "opcItemPath": {
+        "bindType": "parameter",
+        "binding": "nsu\u003durn:kcnf:sim;s\u003d{DevicePath}/{TagName}"
+      },
+      "opcServer": {
+        "bindType": "parameter",
+        "binding": "{OPCServer}"
+      },
+      "readOnly": true,
+      "tagType": "AtomicTag",
+      "valueSource": "opc"
+    },
+    {
+      "name": "Motor",
+      "parameters": {
+        "Area": {
+          "dataType": "String",
+          "value": {
+            "bindType": "parameter",
+            "binding": "{Area}"
+          }
+        },
+        "Description": {
+          "dataType": "String",
+          "value": {
+            "bindType": "parameter",
+            "binding": "{Description}/Motor"
+          }
+        },
+        "DevicePath": {
+          "dataType": "String",
+          "value": {
+            "bindType": "parameter",
+            "binding": "{DevicePath}/Motor"
+          }
+        },
+        "OPCServer": {
+          "dataType": "String",
+          "value": {
+            "bindType": "parameter",
+            "binding": "{OPCServer}"
+          }
+        }
+      },
+      "tagType": "UdtInstance",
+      "tags": [
+        {
+          "name": "Run_Hours",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Cmd_Reset",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Fault_Code",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Fault_Text",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Speed_Fbk",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Cmd_Start",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Status",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Faulted",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Current",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Cmd_Stop",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Load_Pct",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Mode",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Running",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Start_Count",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Speed_SP",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Status_Text",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "FLA",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Mode_Text",
+          "tagType": "AtomicTag"
+        },
+        {
+          "name": "Auto_Request",
+          "tagType": "AtomicTag"
+        }
+      ],
+      "typeId": "KCNF_Motor"
+    }
+  ],
+  "typeId": null
+}
